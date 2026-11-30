@@ -1,0 +1,16 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Botola Pro – Classement, matchs et stats</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><a class="brand" href="#top">BOTOLA PRO</a><nav><a href="#classement">Classement</a><a href="#equipes">Équipes</a><a href="#matchs">Matchs</a><a href="#comparer">Comparer</a><a href="#stats">Stats</a></nav></header>
+<main id="top">
+<section class="hero"><h1>BOTOLA<br>PRO</h1><div id="lead"></div><div id="kpi"></div><div id="strip"></div></section>
+<section id="classement"><h2>Classement</h2><p class="hint">Cliquez sur un en-tête pour trier, sur une équipe pour ouvrir sa fiche.</p><div class="wrap"><table id="tbl"></table></div></section>
+<section id="equipes"><h2>Équipes</h2><p class="hint">Glissez une image sur une carte (ou « Logo ») pour mettre le logo officiel.</p><div id="grid"></div><button class="btn" id="reset">Réinitialiser les logos importés</button></section>
+<section id="matchs"><h2>Matchs</h2><div class="bar"><select id="fT"></select><select id="fR"><option value="">Tous les résultats</option><option value="v">Victoires à domicile</option><option value="n">Nuls</option><option value="e">Victoires à l'extérieur</option><option value="g">4 buts ou plus</option></select></div><div id="list"></div></section>
+<section id="comparer"><h2>Comparer deux équipes</h2><div class="bar"><select id="cA"></select><span class="vs">contre</span><select id="cB"></select></div><div id="cmp"></div></section>
+<section id="stats"><h2>Stats</h2><div id="st"></div></section>
+</main>
+<footer>Données : fichier « Botola Pro 1 Moroccan League.csv » (doublons retirés). Les logos appartiennent à leurs clubs.</footer>
+<dialog id="dlg"></dialog><input type="file" id="file" accept="image/*" hidden>
+<script src="data.js"></script><script src="app.js"></script></body></html>

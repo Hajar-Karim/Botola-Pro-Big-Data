@@ -1,0 +1,11 @@
+BOTOLA PRO - site interactif
+1) Ouvrir ce dossier dans VS Code. 2) Clic droit sur index.html > "Open with Live Server" (ou double-clic sur index.html).
+Logos : dossier logos/. Le logo du Raja est inclus. Pour les autres : soit glisser l'image sur la carte de l'équipe (section Équipes),
+soit déposer le fichier dans logos/ avec le nom : wydad-ac, as-far, rs-berkane, fus-rabat, hassania-agadir, ir-tanger, moghreb-tetouan,
+mouloudia-oujda, olympique-khouribga, olympique-safi, raja-beni-mellal, rapide-oued-zem, renaissance-zemamra, youssoufia-berrechid,
+difaa-el-jadidi (.png, .svg, .webp ou .jpg).
+
+CHANGER LES DONNÉES (dossier outils/)
+1) scraper_elbotola.py -> produit matchs.csv (ou fais ton CSV toi-même : colonnes d,t,r,h,a,hg,ag)
+2) python outils/csv_vers_data.py matchs.csv data.js
+3) Si de nouvelles équipes apparaissent, ajoute-les dans l'objet T de app.js (nom, sigle, couleur, nom du logo).
