@@ -1,11 +1,8 @@
-"""Squelette de scraping (ton code Playwright) -> matchs.csv
 
-À lancer chez toi :
-  pip install playwright beautifulsoup4 pandas && playwright install chromium
-  python scraper_elbotola.py
 
-⚠ Les sélecteurs CSS ci-dessous sont à ADAPTER : ouvre la page des
-résultats, clic droit > Inspecter, et remplace-les par les vrais.
+"""
+AVERTISSEMENT : les sélecteurs CSS ci-dessous doivent être adaptes
+apres inspection de la page des resultats dans le navigateur.
 """
 from playwright.sync_api import sync_playwright
 from bs4 import BeautifulSoup
@@ -14,12 +11,12 @@ import pandas as pd
 URL = "https://www.elbotola.com/"  # remplace par la page des résultats voulue
 
 with sync_playwright() as p:
-    b = p.chromium.launch()
-    page = b.new_page()
-    page.goto(URL)
-    page.wait_for_load_state("networkidle")
+    browser = p.chromium.launch()
+    page = browser.new_page()
+    page.goto(URL, wait_until="domcontentloaded", timeout=60_000)
+    page.wait_for_timeout(3_000)
     html = page.content()
-    b.close()
+    browser.close()
 
 soup = BeautifulSoup(html, "html.parser")
 rows = []
@@ -36,6 +33,12 @@ for m in soup.select(".match"):                      # <- à adapter
         })
     except AttributeError:
         continue
+
+if not rows:
+    raise RuntimeError(
+        "Aucun match extrait. Adaptez les sélecteurs CSS du script "
+        "a la structure actuelle de la page Elbotola."
+    )
 
 pd.DataFrame(rows).to_csv("matchs.csv", index=False)
 print(len(rows), "matchs -> matchs.csv")
